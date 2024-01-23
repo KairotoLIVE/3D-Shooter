@@ -1,0 +1,71 @@
+[gd_scene load_steps=4 format=3 uid="uid://g0c545toqiap"]
+
+[ext_resource type="PackedScene" uid="uid://bmwxqrdsi0tje" path="res://Scenes/Player.tscn" id="1_ahntl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nvgwn"]
+size = Vector3(6.95816, 1, 9.71803)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wyvar"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape3D_nvgwn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(6.95229, 0, 0, 0, 1, 0, 0, 0, 9.73894, 0, 0, 0)
+mesh = SubResource("BoxMesh_wyvar")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 4.61789, 4.89239)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2"]
+shape = SubResource("BoxShape3D_nvgwn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2"]
+transform = Transform3D(6.95229, 0, 0, 0, 1, 0, 0, 0, 9.73894, 0, 0, 0)
+mesh = SubResource("BoxMesh_wyvar")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.151261, 0.342944, -0.927097, 0, 0.937889, 0.346936, 0.988494, -0.0524779, 0.141866, -27.4222, 35.161, 0)
+layers = 3
+light_energy = 1.5
+light_indirect_energy = 4.556
+light_volumetric_fog_energy = 6.01
+light_angular_distance = 9.61
+light_bake_mode = 0
+shadow_enabled = true
+shadow_normal_bias = 5.0
+shadow_opacity = 0.75
+shadow_blur = 1.5
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766044, -0.223006, 0.602863, 0, 0.937889, 0.346936, -0.642788, -0.265768, 0.718465, 25.7371, 17.9114, 19.8052)
+layers = 3
+light_energy = 1.5
+light_indirect_energy = 4.556
+light_volumetric_fog_energy = 6.01
+light_angular_distance = 9.61
+light_bake_mode = 0
+shadow_enabled = true
+shadow_normal_bias = 5.0
+shadow_opacity = 0.75
+shadow_blur = 1.5
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.809017, -0.203924, 0.551277, 0, 0.937889, 0.346936, -0.587785, 0.280677, -0.758768, 25.7371, 17.9114, -22.2847)
+layers = 3
+light_energy = 1.5
+light_indirect_energy = 4.556
+light_volumetric_fog_energy = 6.01
+light_angular_distance = 9.61
+light_bake_mode = 0
+shadow_enabled = true
+shadow_normal_bias = 5.0
+shadow_opacity = 0.75
+shadow_blur = 1.5
+
+[node name="CharacterBody3D" parent="." instance=ExtResource("1_ahntl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.063652, 0.813938, 0.242157)

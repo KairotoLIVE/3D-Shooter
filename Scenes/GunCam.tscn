@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://cxs0eo6wfg86u"]
+
+[ext_resource type="PackedScene" uid="uid://bncwxpb3ednti" path="res://Models/Pistol/Pistol.tscn" id="1_yr24b"]
+[ext_resource type="PackedScene" uid="uid://gn8okvysbior" path="res://Scenes/bullet.tscn" id="2_gf1k6"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Pistol" parent="." instance=ExtResource("1_yr24b")]
+transform = Transform3D(-0.147721, 0, -0.0260472, 0, 0.15, 0, 0.0260472, 0, -0.147721, 0.358, 0.507, -0.293)
+
+[node name="Node3D" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.320691, 0.589986, -0.50081)
+
+[node name="RigidBody3D" parent="Node3D" instance=ExtResource("2_gf1k6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000889003, 0.00129294, -0.00948799)
