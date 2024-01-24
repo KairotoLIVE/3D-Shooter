@@ -28,12 +28,16 @@ func _process(_delta):
 	GunCam.global_transform = Cam.global_transform
 	
 	if Input.is_action_just_pressed("shoot") :
-		if bulletsLeft > 0 :
+		if bulletsLeft > 0 and not $Camera3D/AnimationPlayer.is_playing() :
 			$Camera3D/AnimationPlayer.play("shot")
 			bulletsLeft -= 1
-			add_child(bullet.instantiate())
-		elif bulletsLeft == 0 :
-			pass
+			var shot = bullet.instantiate()
+			add_sibling(shot)
+			shot.transform = $Camera3D/Node3D/Node3D.global_transform
+			shot.linear_velocity = $Camera3D/Node3D/Node3D.global_transform.basis.z * -1 * 30
+		elif bulletsLeft == 0 and not $Camera3D/AnimationPlayer.is_playing() :
+			bulletsLeft = maxAmmo
+			$Camera3D/AnimationPlayer.play("relaod")
 
 func _physics_process(delta):
 	# Add the gravity.
