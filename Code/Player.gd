@@ -27,7 +27,7 @@ func _input(event):
 func _process(_delta):
 	GunCam.global_transform = Cam.global_transform
 	
-	GlobalPosition.positon = position
+	GlobalPosition.position = position
 	
 	if Input.is_action_just_pressed("shoot") :
 		if bulletsLeft > 0 and not $Camera3D/AnimationPlayer.is_playing() :

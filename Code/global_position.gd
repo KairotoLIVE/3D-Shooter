@@ -1,3 +1,3 @@
 extends Node
 
-var position
+var position = Vector3()
