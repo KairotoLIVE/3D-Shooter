@@ -30,7 +30,7 @@ tracks/1/path = NodePath("Node3D:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-<<<<<<< HEAD
+
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.9),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
@@ -52,7 +52,7 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(0.959931, 0, 0), Vector3(0, 0, 0)]
-=======
+
 "times": PackedFloat32Array(0, 0.1, 0.34),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
@@ -73,7 +73,7 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(0, 0.523599, -0.698132), Vector3(0.349066, 0.523599, -0.698132), Vector3(0, 0.523599, -0.174533), Vector3(0, 0, 0)]
->>>>>>> 4e8b397 (REWORK ANIMATIONS, FIX BULLETS)
+
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -82,17 +82,17 @@ tracks/1/path = NodePath("Node3D:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-<<<<<<< HEAD
+
 "times": PackedFloat32Array(0, 0.1, 0.24, 0.34),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(0.392509, -0.26086, -0.343787), Vector3(0.393, -0.24, -0.25), Vector3(0.393, -0.253, -0.25), Vector3(0.392509, -0.26086, -0.343787)]
-=======
+
 "times": PackedFloat32Array(0, 0.2, 0.3, 0.6),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(0.393, -0.261, -0.344), Vector3(0.393, -0.2, -0.344), Vector3(0.393, -0.18, -0.344), Vector3(0.393, -0.261, -0.344)]
->>>>>>> 4e8b397 (REWORK ANIMATIONS, FIX BULLETS)
+
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dho5e"]
@@ -115,11 +115,11 @@ current = true
 fov = 90.0
 
 [node name="Node3D" parent="Camera3D" instance=ExtResource("2_lcae2")]
-<<<<<<< HEAD
+
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.392509, -0.26086, -0.343787)
-=======
+
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.393, -0.261, -0.344)
->>>>>>> 4e8b397 (REWORK ANIMATIONS, FIX BULLETS)
+
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Camera3D"]
 libraries = {
