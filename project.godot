@@ -14,6 +14,10 @@ config/name="Shooter 3D"
 config/features=PackedStringArray("4.2", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GlobalPosition="*res://Code/global_position.gd"
+
 [dotnet]
 
 project/assembly_name="Shooter 3D"

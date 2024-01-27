@@ -1,0 +1,51 @@
+[gd_scene load_steps=9 format=3 uid="uid://deh7586mq5ioq"]
+
+[ext_resource type="Script" path="res://Code/dummy.gd" id="1_ddmyn"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_04hx1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yhqwh"]
+radius = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3bhxj"]
+albedo_color = Color(0.945098, 0, 0.160784, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_b3217"]
+material = SubResource("StandardMaterial3D_3bhxj")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jedin"]
+
+[sub_resource type="Gradient" id="Gradient_vaodp"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8xnwa"]
+gradient = SubResource("Gradient_vaodp")
+
+[node name="StaticBody3D" type="StaticBody3D"]
+collision_layer = 3
+collision_mask = 3
+input_ray_pickable = false
+physics_material_override = SubResource("PhysicsMaterial_04hx1")
+script = ExtResource("1_ddmyn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_yhqwh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_b3217")
+
+[node name="Area3D" type="Area3D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("CapsuleShape3D_jedin")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+modulate = Color(0.623529, 0.12549, 0.141176, 1)
+texture = SubResource("GradientTexture1D_8xnwa")
+region_enabled = true
+region_rect = Rect2(0, -20, 256, 20)
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
