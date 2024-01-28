@@ -7,6 +7,8 @@ const JUMP_VELOCITY = 4.5
 const maxAmmo = 9
 var bulletsLeft = 9
 
+var ads = false
+
 @onready var bullet = preload("res://Scenes/bullet.tscn")
 @onready var Cam = $Camera3D
 @onready var GunCam = $Camera3D/SubViewportContainer/SubViewport/GunCam
@@ -44,6 +46,15 @@ func _process(_delta):
 		if not $Camera3D/AnimationPlayer.is_playing() :
 			bulletsLeft = maxAmmo
 			$Camera3D/AnimationPlayer.play("relaod")
+	if Input.is_action_just_pressed("ads"):
+		if not ads :
+			if not $Camera3D/AnimationPlayer.is_playing() :
+				$Camera3D/AnimationPlayer.play("ads")
+				ads = true
+		else :
+			if not $Camera3D/AnimationPlayer.is_playing() :
+				$Camera3D/AnimationPlayer.play_backwards("ads")
+				ads = false
 
 func _physics_process(delta):
 	# Add the gravity.
