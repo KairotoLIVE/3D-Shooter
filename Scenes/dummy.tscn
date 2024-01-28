@@ -1,8 +1,6 @@
-[gd_scene load_steps=9 format=3 uid="uid://deh7586mq5ioq"]
+[gd_scene load_steps=8 format=3 uid="uid://deh7586mq5ioq"]
 
 [ext_resource type="Script" path="res://Code/dummy.gd" id="1_ddmyn"]
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_04hx1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yhqwh"]
 radius = 0.4
@@ -25,7 +23,6 @@ gradient = SubResource("Gradient_vaodp")
 collision_layer = 3
 collision_mask = 3
 input_ray_pickable = false
-physics_material_override = SubResource("PhysicsMaterial_04hx1")
 script = ExtResource("1_ddmyn")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]

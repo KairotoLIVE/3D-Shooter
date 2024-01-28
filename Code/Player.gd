@@ -40,6 +40,10 @@ func _process(_delta):
 		elif bulletsLeft == 0 and not $Camera3D/AnimationPlayer.is_playing() :
 			bulletsLeft = maxAmmo
 			$Camera3D/AnimationPlayer.play("relaod")
+	if Input.is_action_just_pressed("reload"):
+		if not $Camera3D/AnimationPlayer.is_playing() :
+			bulletsLeft = maxAmmo
+			$Camera3D/AnimationPlayer.play("relaod")
 
 func _physics_process(delta):
 	# Add the gravity.
@@ -62,6 +66,10 @@ func _physics_process(delta):
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 		
 	sprint()
+	
+	if not is_on_floor() :
+		velocity.x = move_toward(velocity.x, velocity.x*0.75, 1)
+		velocity.z = move_toward(velocity.z, velocity.x*0.85, 1)
 	
 	move_and_slide()
 	

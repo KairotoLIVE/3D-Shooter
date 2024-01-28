@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://g0c545toqiap"]
+[gd_scene load_steps=5 format=3 uid="uid://g0c545toqiap"]
 
 [ext_resource type="PackedScene" uid="uid://bmwxqrdsi0tje" path="res://Scenes/Player.tscn" id="1_ahntl"]
+[ext_resource type="PackedScene" uid="uid://deh7586mq5ioq" path="res://Scenes/dummy.tscn" id="2_y3flb"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nvgwn"]
 size = Vector3(6.95816, 1, 9.71803)
@@ -69,3 +70,6 @@ shadow_blur = 1.5
 
 [node name="CharacterBody3D" parent="." instance=ExtResource("1_ahntl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.063652, 0.813938, 0.242157)
+
+[node name="StaticBody3D3" parent="." instance=ExtResource("2_y3flb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.673504, 1.65293, 2.23373)

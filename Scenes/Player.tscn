@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://bmwxqrdsi0tje"]
+[gd_scene load_steps=9 format=3 uid="uid://bmwxqrdsi0tje"]
 
 [ext_resource type="Script" path="res://Code/Player.gd" id="1_lvkmd"]
 [ext_resource type="PackedScene" uid="uid://cxs0eo6wfg86u" path="res://Scenes/GunCam.tscn" id="2_lcae2"]
@@ -18,7 +18,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.3, 0.5, 0.6),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0.0872665, 0), Vector3(0, 0.523599, -0.698132), Vector3(0.349066, 0.523599, -0.698132), Vector3(0, 0.523599, -0.174533), Vector3(0, 0.0872665, 0)]
+"values": [Vector3(0, 0.0349066, 0), Vector3(0, 0.523599, -0.698132), Vector3(0.349066, 0.523599, -0.698132), Vector3(0, 0.523599, -0.174533), Vector3(0, 0.0349066, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -47,7 +47,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(-0.01, 0.1, 0.34),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0.0872665, 0), Vector3(0.610865, 0, 0), Vector3(0, 0.0872665, 0)]
+"values": [Vector3(0, 0.0349066, 0), Vector3(0.610865, 0.0349066, 0), Vector3(0, 0.0349066, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -68,6 +68,12 @@ _data = {
 "shot": SubResource("Animation_etqim")
 }
 
+[sub_resource type="Gradient" id="Gradient_8nrbx"]
+colors = PackedColorArray(0.223103, 0.223103, 0.223103, 1, 0.223529, 0.223529, 0.223529, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_x0nks"]
+gradient = SubResource("Gradient_8nrbx")
+
 [node name="CharacterBody3D" type="CharacterBody3D"]
 script = ExtResource("1_lvkmd")
 metadata/player = true
@@ -82,7 +88,7 @@ current = true
 fov = 90.0
 
 [node name="Node3D" parent="Camera3D" instance=ExtResource("2_lcae2")]
-transform = Transform3D(0.996855, 0.00439874, 0.0791278, 0, 0.998458, -0.0555047, -0.07925, 0.0553301, 0.995318, 0.393, -0.261, -0.344)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.393, -0.261, -0.344)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Camera3D"]
 libraries = {
@@ -109,3 +115,12 @@ fov = 90.0
 
 [node name="Node3D" type="Node3D" parent="Camera3D/SubViewportContainer/SubViewport/GunCam"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.65, 0)
+
+[node name="TextureRect" type="TextureRect" parent="Camera3D/SubViewportContainer/SubViewport/GunCam"]
+offset_left = 576.0
+offset_top = 324.0
+offset_right = 586.0
+offset_bottom = 334.0
+pivot_offset = Vector2(5, 5)
+texture = SubResource("GradientTexture1D_x0nks")
+expand_mode = 1
