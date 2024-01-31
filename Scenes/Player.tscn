@@ -1,79 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://bmwxqrdsi0tje"]
+[gd_scene load_steps=12 format=3 uid="uid://bmwxqrdsi0tje"]
 
 [ext_resource type="Script" path="res://Code/Player.gd" id="1_lvkmd"]
 [ext_resource type="PackedScene" uid="uid://cxs0eo6wfg86u" path="res://Scenes/GunCam.tscn" id="2_lcae2"]
 [ext_resource type="AudioStream" uid="uid://dlcolxqde51l6" path="res://Sounds/9mm-pistol-shot-6349.mp3" id="3_t1gwy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sp84r"]
-
-[sub_resource type="Animation" id="Animation_82k4s"]
-resource_name = "relaod"
-length = 0.7
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Node3D:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.3, 0.5, 0.6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0, 0.0349066, 0), Vector3(0, 0.523599, -0.698132), Vector3(0.349066, 0.523599, -0.698132), Vector3(0, 0.523599, -0.174533), Vector3(0, 0.0349066, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Node3D:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.3, 0.6),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0.393, -0.261, -0.344), Vector3(0.393, -0.2, -0.344), Vector3(0.393, -0.18, -0.344), Vector3(0.393, -0.261, -0.344)]
-}
-
-[sub_resource type="Animation" id="Animation_etqim"]
-resource_name = "shot"
-length = 0.4
-step = 0.01
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Node3D:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(-0.01, 0.1, 0.34),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector3(0, 0.0349066, 0), Vector3(0.610865, 0.0349066, 0), Vector3(0, 0.0349066, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Node3D:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.34),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector3(0.393, -0.261, -0.344), Vector3(0.393, -0.2, -0.25), Vector3(0.393, -0.261, -0.344)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Node3D/AudioStreamPlayer3D:playing")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
 
 [sub_resource type="Animation" id="Animation_jtjpa"]
 resource_name = "ads"
@@ -115,9 +46,135 @@ tracks/2/keys = {
 "values": [Vector3(0, 0, 0), Vector3(0, -0.0349066, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_82k4s"]
+resource_name = "relaod"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.0349066, 0), Vector3(0, 0.523599, -0.698132), Vector3(0.349066, 0.523599, -0.698132), Vector3(0, 0.523599, -0.174533), Vector3(0, 0.0349066, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.393, -0.261, -0.344), Vector3(0.393, -0.2, -0.344), Vector3(0.393, -0.18, -0.344), Vector3(0.393, -0.261, -0.344)]
+}
+
+[sub_resource type="Animation" id="Animation_etqim"]
+resource_name = "shot"
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.01, 0.1, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.0349066, 0), Vector3(0.610865, 0.0349066, 0), Vector3(0, 0.0349066, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.393, -0.261, -0.344), Vector3(0.393, -0.2, -0.25), Vector3(0.393, -0.261, -0.344)]
+}
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Node3D/AudioStreamPlayer3D")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.4589,
+"start_offset": 0.1836,
+"stream": ExtResource("3_t1gwy")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/2/use_blend = true
+
+[sub_resource type="Animation" id="Animation_vrkmk"]
+resource_name = "ads_shot"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -0.175, -0.344), Vector3(0, -0.145, -0.285), Vector3(0, -0.175, -0.344)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/GunCam:fov")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [40.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Node3D:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -0.0349066, 0), Vector3(0.523599, -0.0349066, 0), Vector3(0, -0.0349066, 0)]
+}
+tracks/3/type = "audio"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Node3D/AudioStreamPlayer3D")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"clips": [{
+"end_offset": 0.5695,
+"start_offset": 0.1224,
+"stream": ExtResource("3_t1gwy")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/3/use_blend = true
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dho5e"]
 _data = {
 "ads": SubResource("Animation_jtjpa"),
+"ads_shot": SubResource("Animation_vrkmk"),
 "relaod": SubResource("Animation_82k4s"),
 "shot": SubResource("Animation_etqim")
 }
@@ -146,7 +203,6 @@ transform = Transform3D(0.999391, 0, 0.0348995, 0, 1, 0, -0.0348995, 0, 0.999391
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Camera3D/Node3D"]
 transform = Transform3D(0.999391, 0, -0.0348995, 0.00193708, 0.998458, 0.0554708, 0.0348457, -0.0555046, 0.99785, 0, 0, 0)
-stream = ExtResource("3_t1gwy")
 max_db = 0.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Camera3D"]
@@ -170,7 +226,7 @@ render_target_update_mode = 4
 [node name="GunCam" type="Camera3D" parent="Camera3D/SubViewportContainer/SubViewport"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
 cull_mask = 1047554
-fov = 90.0
+fov = 40.0
 
 [node name="Node3D" type="Node3D" parent="Camera3D/SubViewportContainer/SubViewport/GunCam"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.65, 0)

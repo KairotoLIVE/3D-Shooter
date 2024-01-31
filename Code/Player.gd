@@ -33,7 +33,10 @@ func _process(_delta):
 	
 	if Input.is_action_just_pressed("shoot") :
 		if bulletsLeft > 0 and not $Camera3D/AnimationPlayer.is_playing() :
-			$Camera3D/AnimationPlayer.play("shot")
+			if not ads :
+				$Camera3D/AnimationPlayer.play("shot")
+			else :
+				$Camera3D/AnimationPlayer.play("ads_shot")
 			bulletsLeft -= 1
 			var shot = bullet.instantiate()
 			add_sibling(shot)
@@ -64,6 +67,9 @@ func _physics_process(delta):
 	# Handle Jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		if ads :
+			$Camera3D/AnimationPlayer.play_backwards("ads")
+		ads = false
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -77,6 +83,10 @@ func _physics_process(delta):
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 		
 	sprint()
+	
+	if ads :
+		velocity.x *= 0.65
+		velocity.z *= 0.65
 	
 	if not is_on_floor() :
 		velocity.x = move_toward(velocity.x, velocity.x*0.75, 1)
